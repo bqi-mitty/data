@@ -612,9 +612,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero{ padding: 70px 5vw 60px; }
     section{ padding: 56px 5vw; }
   }
+
+/* Shared maintenance switch: controlled by /maintenance-config.js */
+.maintenance-banner, .maintenance-notice { display: none; }
+html.maintenance-mode .maintenance-banner { display: block; }
+html.maintenance-mode .maintenance-notice { display: block; }
+html.maintenance-mode .service-signup-form,
+html.maintenance-mode .service-subscribe { display: none !important; }
+.maintenance-banner { max-width: 1100px; margin: 24px auto 0; padding: 18px 22px; border: 1px solid var(--line, #444); border-radius: 8px; background: var(--surface, #171717); }
+.maintenance-banner strong { display: block; margin-bottom: 6px; }
+.maintenance-banner p { margin: 0; color: var(--ink-dim, #aaa); line-height: 1.6; }
+.maintenance-notice { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line, #444); border-radius: 6px; color: var(--ink-dim, #aaa); font-size: 13px; }
+@media (max-width: 700px) { .maintenance-banner { margin: 18px 5vw 0; padding: 16px; } }
+
 </style>
-<link href="https://bqi-mitty.github.io/data/zh-tw/" rel="canonical"/><link href="https://bqi-mitty.github.io/data/en/" hreflang="en" rel="alternate"/><link href="https://bqi-mitty.github.io/data/zh-tw/" hreflang="zh-TW" rel="alternate"/><link href="https://bqi-mitty.github.io/data/" hreflang="x-default" rel="alternate"/></head>
+<link href="https://bqi-mitty.github.io/data/zh-tw/" rel="canonical"/><link href="https://bqi-mitty.github.io/data/en/" hreflang="en" rel="alternate"/><link href="https://bqi-mitty.github.io/data/zh-tw/" hreflang="zh-TW" rel="alternate"/><link href="https://bqi-mitty.github.io/data/" hreflang="x-default" rel="alternate"/><script src="../maintenance-config.js"></script>
+<script>if (window.BQI_MAINTENANCE_MODE) document.documentElement.classList.add('maintenance-mode');</script>
+</head>
 <body>
+<div class="maintenance-banner" role="status" aria-live="polite">
+  <strong>服務暫時暫停</strong>
+  <p>BQI Data 因伺服器維護，暫停受理新的免費註冊、90 天試用申請及付費訂閱。網站仍可正常瀏覽，產品介紹與資料涵蓋資訊也會持續保留。造成不便，敬請見諒。</p>
+</div>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-NWB8K5RT" style="display:none;visibility:hidden" width="0"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -719,12 +738,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <span class="field-chip">daily delivery</span>
 </div>
 </div>
-<form class="signup-form" data-plan="free" onsubmit="return handleSignup(event)">
+<form class="signup-form service-signup-form" data-plan="free" onsubmit="return handleSignup(event)">
 <input class="signup-input" name="email" placeholder="you@email.com" required="" type="email" maxlength="254" pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" inputmode="email" autocomplete="email" oninput="sanitizeEmailInput(this)"/>
 <input aria-hidden="true" autocomplete="off" class="hp-field" name="website" tabindex="-1" type="text"/>
 <button class="btn btn-primary" type="submit">取得免費資料 →</button>
 <div class="signup-msg" role="status"></div>
 </form>
+<div class="maintenance-notice">目前暫停受理新的註冊與訂閱。</div>
 </div>
 <div class="plan-card">
 <div class="plan-tag" style="color: var(--green);">3個月試用</div>
@@ -751,12 +771,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="plan-note">試用期自註冊日起算 90 天。不含歷史資料集。每組電子郵件地址僅限試用一次。現金流量表尚未提供。若先前寄送的數字後續於來源端修正，我們會在有限期間內重新寄送更正後的數據：收盤價更正於當日交易日內；股利與股票分割更正於原始寄送後 30 天內；資產負債表與損益表更正於同一會計季度內。超出上述期間的更正將不會自動重新寄送。</div>
 </div>
-<form class="signup-form" data-plan="trial" onsubmit="return handleSignup(event)">
+<form class="signup-form service-signup-form" data-plan="trial" onsubmit="return handleSignup(event)">
 <input class="signup-input" name="email" placeholder="you@email.com" required="" type="email" maxlength="254" pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" inputmode="email" autocomplete="email" oninput="sanitizeEmailInput(this)"/>
 <input aria-hidden="true" autocomplete="off" class="hp-field" name="website" tabindex="-1" type="text"/>
 <button class="btn btn-primary" type="submit">開始免費試用 →</button>
 <div class="signup-msg" role="status"></div>
 </form>
+<div class="maintenance-notice">目前暫停受理新的註冊與訂閱。</div>
 </div>
 <div class="plan-card featured">
 <div class="plan-tag">月繳方案</div>
@@ -782,7 +803,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 <div class="plan-note">每日增量資料自訂閱日起開始寄送，不包含歷史資料集。適用交易日通常於 18:00–23:00（UTC+8）以電子郵件寄送。現金流量表尚未提供。若先前寄送的數字後續於來源端修正，我們會在有限期間內重新寄送更正後的數據：收盤價更正於當日交易日內；股利與股票分割更正於原始寄送後 30 天內；資產負債表與損益表更正於同一會計季度內。超出上述期間的更正將不會自動重新寄送。</div>
 </div>
-<a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_K4RJvEWIat1No9M6m0uWcTUt2DRvVkvkWrfpC00LbLq">訂閱 →</a>
+<a class="btn btn-primary service-subscribe" href="https://buy.polar.sh/polar_cl_K4RJvEWIat1No9M6m0uWcTUt2DRvVkvkWrfpC00LbLq">訂閱 →</a>
+<div class="maintenance-notice">目前暫停受理新的註冊與訂閱。</div>
 </div>
 <div class="plan-card">
 <div class="plan-tag">未來需求調查</div>
@@ -938,6 +960,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   async function handleSignup(event){
     event.preventDefault();
+    if (window.BQI_MAINTENANCE_MODE) return false;
     const form = event.target;
     const plan = form.dataset.plan; // "free" or "trial"
     const email = form.email.value.trim();
